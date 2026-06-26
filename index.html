@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>南昌市初中招生录取数据查询</title>
+    <title>南昌市2026中考均衡生名额查询</title>
     <style>
         * {
             margin: 0;
@@ -31,32 +31,35 @@
             transition: all 0.2s;
         }
 
+        .logo-area {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .logo-area .brand {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2b7be4;
+            letter-spacing: 1px;
+        }
+
         h1 {
-            font-size: 26px;
+            font-size: 28px;
             font-weight: 700;
             color: #0b1e33;
-            letter-spacing: 0.3px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 6px;
+            text-align: center;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
         }
-        h1 small {
-            font-size: 15px;
-            font-weight: 400;
-            color: #6b7a8f;
-            margin-left: 6px;
-        }
+
         .subhead {
             color: #5e6f84;
             font-size: 14px;
-            border-left: 3px solid #2b7be4;
             padding-left: 14px;
             margin-bottom: 30px;
             line-height: 1.5;
-            background: #f7faff;
-            border-radius: 0 12px 12px 0;
             padding: 10px 16px;
+            text-align: center;
+            background: transparent;
         }
 
         .query-grid {
@@ -200,7 +203,6 @@
             padding: 0 4px;
         }
 
-        /* 结果卡片 */
         .result-area {
             background: #f8faff;
             border-radius: 20px;
@@ -287,28 +289,18 @@
             color: #2b5a8f;
         }
 
-        /* 统计小标签 */
-        .stats-mini {
-            display: flex;
-            gap: 16px 24px;
-            flex-wrap: wrap;
-            margin-top: 20px;
+        .footer-image {
+            margin-top: 24px;
             padding-top: 18px;
             border-top: 1px solid #e9eff6;
-            font-size: 13px;
-            color: #5a728b;
+            text-align: center;
         }
-        .stats-mini .stat {
-            display: flex;
-            align-items: baseline;
-            gap: 4px;
-        }
-        .stats-mini .stat strong {
-            color: #0b2b5a;
-            font-weight: 600;
+        .footer-image img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 12px;
         }
 
-        /* 滚动条 */
         .dropdown-list::-webkit-scrollbar {
             width: 5px;
         }
@@ -330,8 +322,7 @@
                 gap: 16px;
             }
             h1 {
-                font-size: 21px;
-                flex-wrap: wrap;
+                font-size: 22px;
             }
             .result-row .value {
                 font-size: 34px;
@@ -342,44 +333,29 @@
         }
 
         .footer-note {
-            margin-top: 18px;
+            margin-top: 12px;
             font-size: 12px;
             color: #8a9eb5;
             text-align: center;
-            border-top: 1px solid #edf2f8;
-            padding-top: 18px;
         }
     </style>
 </head>
 <body>
 
     <div class="container" id="app">
-        <h1>
-            📊 南昌市初中招生录取查询
-            <small>2026</small>
-        </h1>
+        <div class="logo-area">
+            <span class="brand">@牛娃指南</span>
+        </div>
+
+        <h1>南昌市2026中考均衡生名额查询</h1>
         <div class="subhead">
-            选择 <strong>高中学校</strong> 与 <strong>初中学校</strong>（区县分组可折叠），查询对应录取人数
+            选择 <strong>就读初中</strong> 与 <strong>重点高中</strong>，查询对应均衡生名额
         </div>
 
         <div class="query-grid">
-            <!-- 高中 (左侧) -->
             <div class="field-group">
                 <label>
-                    🎓 高中学校
-                    <span class="badge" id="seniorCount">22所</span>
-                </label>
-                <div class="search-select-wrapper" id="seniorWrapper">
-                    <input type="text" id="seniorInput" placeholder="输入或搜索高中名称..." autocomplete="off" />
-                    <div class="dropdown-list" id="seniorDropdown"></div>
-                </div>
-                <div class="selected-display" id="seniorSelected">未选择</div>
-            </div>
-
-            <!-- 初中 (右侧) 分组可折叠 -->
-            <div class="field-group">
-                <label>
-                    🏫 初中学校
+                    🏫 就读初中
                     <span class="badge" id="juniorCount">124所</span>
                 </label>
                 <div class="search-select-wrapper" id="juniorWrapper">
@@ -388,46 +364,55 @@
                 </div>
                 <div class="selected-display" id="juniorSelected">未选择</div>
             </div>
+
+            <div class="field-group">
+                <label>
+                    🎓 重点高中
+                    <span class="badge" id="seniorCount">22所</span>
+                </label>
+                <div class="search-select-wrapper" id="seniorWrapper">
+                    <input type="text" id="seniorInput" placeholder="输入或搜索高中名称..." autocomplete="off" />
+                    <div class="dropdown-list" id="seniorDropdown"></div>
+                </div>
+                <div class="selected-display" id="seniorSelected">未选择</div>
+            </div>
         </div>
 
-        <!-- 结果 -->
         <div class="result-area" id="resultArea">
             <div class="result-empty" id="resultEmpty">
                 <span>🔍</span>
-                请选择高中和初中学校查看录取数据
+                请选择初中和重点高中查看均衡生名额
             </div>
             <div class="result-content" id="resultContent">
                 <div class="result-row">
-                    <span class="label">录取人数</span>
+                    <span class="label">均衡生名额</span>
                     <span class="value" id="resultValue">—</span>
                     <span class="unit">人</span>
                 </div>
                 <div class="result-meta" id="resultMeta">
                     <div class="meta-item">
-                        <span class="tag">高中</span>
-                        <span id="metaSenior">—</span>
-                    </div>
-                    <div class="meta-item">
-                        <span class="tag">初中</span>
+                        <span class="tag">就读初中</span>
                         <span id="metaJunior">—</span>
                     </div>
                     <div class="meta-item">
-                        <span class="tag">数据年份</span>
+                        <span class="tag">重点高中</span>
+                        <span id="metaSenior">—</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="tag">年份</span>
                         <span>2026</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 迷你统计 -->
-        <div class="stats-mini" id="statsMini">
-            <div class="stat">📌 高中学校 <strong id="statSenior">0</strong> 所</div>
-            <div class="stat">📌 初中学校 <strong id="statJunior">0</strong> 所</div>
-            <div class="stat">📌 数据条目 <strong id="statCells">0</strong> 条</div>
+        <!-- 底部图片：同目录相对路径 -->
+        <div class="footer-image">
+            <img src="./老师二维码.png" alt="老师二维码" />
         </div>
 
         <div class="footer-note">
-            💡 支持模糊搜索 · 点击区县标题折叠/展开 · 点击学校名称选择
+            💡 支持模糊搜索 · 初中按区县分组（点击折叠/展开）
         </div>
     </div>
 
@@ -436,7 +421,6 @@
         // 1. 数据定义
         // ============================================================
 
-        // 原始高中顺序（与表格列顺序一致）
         const ORIGINAL_HIGH_SCHOOLS = [
             "南昌市第一中学朝阳校区",
             "南昌市第一中学华侨城校区",
@@ -462,7 +446,6 @@
             "江西师范大学附属中学高新校区"
         ];
 
-        // 用户指定的高中顺序
         const ORDERED_HIGH_SCHOOLS = [
             "江西师范大学附属中学",
             "南昌市第二中学苏圃路校区",
@@ -488,7 +471,6 @@
             "南昌市实验中学"
         ];
 
-        // 初中原始数据（每行: [代码, 名称, 22个数值]）
         const JUNIOR_DATA_RAW = [
             ["108308", "南昌中学高新艾溪湖校区", 18, 12, 20, 8, 23, 20, 14, 22, 10, 19, 8, 19, 13, 14, 21, 15, 11, 9, 16, 27, 11,
                 11
@@ -909,23 +891,17 @@
         const resultValue = document.getElementById('resultValue');
         const metaJunior = document.getElementById('metaJunior');
         const metaSenior = document.getElementById('metaSenior');
-        const statJunior = document.getElementById('statJunior');
-        const statSenior = document.getElementById('statSenior');
-        const statCells = document.getElementById('statCells');
         const juniorCount = document.getElementById('juniorCount');
         const seniorCount = document.getElementById('seniorCount');
 
         let selectedJunior = null;
         let selectedSenior = null;
 
-        statJunior.textContent = JUNIOR_DATA.length;
-        statSenior.textContent = HIGH_SCHOOLS.length;
-        statCells.textContent = JUNIOR_DATA.length * HIGH_SCHOOLS.length;
         juniorCount.textContent = JUNIOR_DATA.length + '所';
         seniorCount.textContent = HIGH_SCHOOLS.length + '所';
 
         // ============================================================
-        // 6. 下拉组件工厂（分组折叠，修复关闭bug）
+        // 6. 下拉组件工厂（分组折叠）
         // ============================================================
 
         function createDropdown(inputEl, dropdownEl, items, onSelect, placeholder, groupStructure = null) {
@@ -978,7 +954,7 @@
                     }
                 }
                 dropdownEl.innerHTML = html;
-                dropdownEl.classList.add('open'); // 确保保持打开
+                dropdownEl.classList.add('open');
             }
 
             function selectItem(name) {
@@ -1004,10 +980,9 @@
             });
 
             dropdownEl.addEventListener('click', function(e) {
-                // 分组标题点击（展开/折叠）
                 const title = e.target.closest('.group-title');
                 if (title && groupStructure) {
-                    e.stopPropagation(); // 阻止冒泡，避免意外关闭
+                    e.stopPropagation();
                     const group = title.dataset.group;
                     if (group) {
                         collapsedState[group] = !collapsedState[group];
@@ -1015,7 +990,6 @@
                     }
                     return;
                 }
-                // 学校项点击
                 const item = e.target.closest('.item');
                 if (item) {
                     const name = item.dataset.name;
@@ -1179,8 +1153,8 @@
                 resultValue.classList.remove('zero');
             }
 
-            metaSenior.textContent = sName;
             metaJunior.textContent = jName;
+            metaSenior.textContent = sName;
             seniorSelected.textContent = `✅ ${sName}`;
             juniorSelected.textContent = `✅ ${jName}`;
         }
@@ -1189,8 +1163,8 @@
         // 9. 初始状态 & 额外功能
         // ============================================================
 
-        seniorInput.placeholder = '输入或搜索高中名称...';
-        juniorInput.placeholder = '输入或搜索初中名称...';
+        seniorInput.placeholder = '输入或搜索重点高中...';
+        juniorInput.placeholder = '输入或搜索就读初中...';
 
         seniorInput.addEventListener('dblclick', function() {
             seniorDropdownCtrl.clearSelection();
@@ -1208,7 +1182,7 @@
             }
         });
 
-        console.log('✅ 工具已加载，高中 ' + HIGH_SCHOOLS.length + ' 所，初中 ' + JUNIOR_DATA.length + ' 所（可折叠分组，已修复关闭bug）');
+        console.log('✅ 工具已加载，重点高中 ' + HIGH_SCHOOLS.length + ' 所，就读初中 ' + JUNIOR_DATA.length + ' 所（可折叠分组）');
     </script>
 
 </body>

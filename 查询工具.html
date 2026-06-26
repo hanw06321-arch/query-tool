@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>南昌市初中招生录取数据查询</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 880px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(0, 20, 40, 0.10);
+            padding: 40px 44px 44px;
+            transition: all 0.2s;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0b1e33;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        h1 small {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6b7a8f;
+            margin-left: 6px;
+        }
+        .subhead {
+            color: #5e6f84;
+            font-size: 14px;
+            border-left: 3px solid #2b7be4;
+            padding-left: 14px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            background: #f7faff;
+            border-radius: 0 12px 12px 0;
+            padding: 10px 16px;
+        }
+
+        .query-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px 30px;
+            margin-bottom: 28px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-group label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1f3348;
+            letter-spacing: 0.2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .field-group label .badge {
+            background: #eef3f9;
+            color: #2b5a8f;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 0 10px;
+            border-radius: 30px;
+            line-height: 20px;
+        }
+
+        .search-select-wrapper {
+            position: relative;
+        }
+
+        .search-select-wrapper input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #dce3ec;
+            border-radius: 14px;
+            font-size: 15px;
+            background: #fbfdff;
+            transition: 0.2s;
+            outline: none;
+            color: #0b1e33;
+        }
+        .search-select-wrapper input[type="text"]:focus {
+            border-color: #2b7be4;
+            box-shadow: 0 0 0 4px rgba(43, 123, 228, 0.12);
+            background: #ffffff;
+        }
+        .search-select-wrapper input[type="text"]::placeholder {
+            color: #a7b8cc;
+        }
+
+        .dropdown-list {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border: 1.5px solid #dce3ec;
+            border-radius: 14px;
+            max-height: 280px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 0 12px 32px rgba(0, 20, 40, 0.12);
+            display: none;
+            padding: 6px 0;
+        }
+        .dropdown-list.open {
+            display: block;
+        }
+
+        .dropdown-list .group-title {
+            padding: 8px 18px 4px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #2a4a6a;
+            background: #f2f6fc;
+            border-bottom: 1px solid #e2eaf3;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.1s;
+        }
+        .dropdown-list .group-title:hover {
+            background: #e6edf6;
+        }
+        .dropdown-list .group-title .icon {
+            font-size: 12px;
+            color: #5a7a9a;
+            display: inline-block;
+            width: 18px;
+            text-align: center;
+        }
+
+        .dropdown-list .item {
+            padding: 10px 18px 10px 36px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #1a2d44;
+            transition: 0.1s;
+            border-bottom: 1px solid #f0f4fa;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .dropdown-list .item:last-child {
+            border-bottom: none;
+        }
+        .dropdown-list .item:hover,
+        .dropdown-list .item.active {
+            background: #e9f0fe;
+            color: #0b2b5a;
+        }
+        .dropdown-list .item .code {
+            font-size: 12px;
+            color: #7e92ab;
+            font-weight: 400;
+        }
+        .dropdown-list .no-match {
+            padding: 16px 18px;
+            color: #7e92ab;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .selected-display {
+            margin-top: 4px;
+            font-size: 13px;
+            color: #2b7be4;
+            font-weight: 500;
+            min-height: 22px;
+            padding: 0 4px;
+        }
+
+        /* 结果卡片 */
+        .result-area {
+            background: #f8faff;
+            border-radius: 20px;
+            padding: 28px 32px;
+            margin-top: 6px;
+            border: 1px solid #e9eff6;
+            transition: 0.25s;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .result-empty {
+            color: #8a9eb5;
+            font-size: 15px;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+        .result-empty span {
+            display: block;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .result-content {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .result-content.show {
+            display: flex;
+        }
+
+        .result-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .result-row .label {
+            font-weight: 500;
+            color: #2e4a6a;
+            font-size: 15px;
+        }
+        .result-row .value {
+            font-size: 44px;
+            font-weight: 700;
+            color: #0b2b5a;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+        .result-row .value.zero {
+            color: #a0b6cf;
+        }
+        .result-row .unit {
+            font-size: 18px;
+            color: #5e7a9a;
+            font-weight: 400;
+            margin-left: 2px;
+        }
+
+        .result-meta {
+            display: flex;
+            gap: 20px 32px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            padding-top: 14px;
+            border-top: 1px dashed #dae3ef;
+            font-size: 14px;
+            color: #3d5a7a;
+        }
+        .result-meta .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .result-meta .meta-item .tag {
+            background: #e8eff8;
+            padding: 0 10px;
+            border-radius: 30px;
+            font-size: 12px;
+            line-height: 24px;
+            color: #2b5a8f;
+        }
+
+        /* 统计小标签 */
+        .stats-mini {
+            display: flex;
+            gap: 16px 24px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid #e9eff6;
+            font-size: 13px;
+            color: #5a728b;
+        }
+        .stats-mini .stat {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+        .stats-mini .stat strong {
+            color: #0b2b5a;
+            font-weight: 600;
+        }
+
+        /* 滚动条 */
+        .dropdown-list::-webkit-scrollbar {
+            width: 5px;
+        }
+        .dropdown-list::-webkit-scrollbar-track {
+            background: #f0f4fa;
+            border-radius: 10px;
+        }
+        .dropdown-list::-webkit-scrollbar-thumb {
+            background: #cbd8e8;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 24px 18px 28px;
+            }
+            .query-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            h1 {
+                font-size: 21px;
+                flex-wrap: wrap;
+            }
+            .result-row .value {
+                font-size: 34px;
+            }
+            .result-area {
+                padding: 20px 18px;
+            }
+        }
+
+        .footer-note {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #8a9eb5;
+            text-align: center;
+            border-top: 1px solid #edf2f8;
+            padding-top: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="app">
+        <h1>
+            📊 南昌市初中招生录取查询
+            <small>2026</small>
+        </h1>
+        <div class="subhead">
+            选择 <strong>高中学校</strong> 与 <strong>初中学校</strong>（区县分组可折叠），查询对应录取人数
+        </div>
+
+        <div class="query-grid">
+            <!-- 高中 (左侧) -->
+            <div class="field-group">
+                <label>
+                    🎓 高中学校
+                    <span class="badge" id="seniorCount">22所</span>
+                </label>
+                <div class="search-select-wrapper" id="seniorWrapper">
+                    <input type="text" id="seniorInput" placeholder="输入或搜索高中名称..." autocomplete="off" />
+                    <div class="dropdown-list" id="seniorDropdown"></div>
+                </div>
+                <div class="selected-display" id="seniorSelected">未选择</div>
+            </div>
+
+            <!-- 初中 (右侧) 分组可折叠 -->
+            <div class="field-group">
+                <label>
+                    🏫 初中学校
+                    <span class="badge" id="juniorCount">124所</span>
+                </label>
+                <div class="search-select-wrapper" id="juniorWrapper">
+                    <input type="text" id="juniorInput" placeholder="输入或搜索初中名称..." autocomplete="off" />
+                    <div class="dropdown-list" id="juniorDropdown"></div>
+                </div>
+                <div class="selected-display" id="juniorSelected">未选择</div>
+            </div>
+        </div>
+
+        <!-- 结果 -->
+        <div class="result-area" id="resultArea">
+            <div class="result-empty" id="resultEmpty">
+                <span>🔍</span>
+                请选择高中和初中学校查看录取数据
+            </div>
+            <div class="result-content" id="resultContent">
+                <div class="result-row">
+                    <span class="label">录取人数</span>
+                    <span class="value" id="resultValue">—</span>
+                    <span class="unit">人</span>
+                </div>
+                <div class="result-meta" id="resultMeta">
+                    <div class="meta-item">
+                        <span class="tag">高中</span>
+                        <span id="metaSenior">—</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="tag">初中</span>
+                        <span id="metaJunior">—</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="tag">数据年份</span>
+                        <span>2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 迷你统计 -->
+        <div class="stats-mini" id="statsMini">
+            <div class="stat">📌 高中学校 <strong id="statSenior">0</strong> 所</div>
+            <div class="stat">📌 初中学校 <strong id="statJunior">0</strong> 所</div>
+            <div class="stat">📌 数据条目 <strong id="statCells">0</strong> 条</div>
+        </div>
+
+        <div class="footer-note">
+            💡 支持模糊搜索 · 点击区县标题折叠/展开 · 点击学校名称选择
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. 数据定义
+        // ============================================================
+
+        // 原始高中顺序（与表格列顺序一致）
+        const ORIGINAL_HIGH_SCHOOLS = [
+            "南昌市第一中学朝阳校区",
+            "南昌市第一中学华侨城校区",
+            "南昌市第二中学红谷滩校区",
+            "南昌市第二中学苏圃路校区",
+            "南昌市第二中学赣江新区校区",
+            "南昌中学",
+            "南昌市第十中学阳明校区",
+            "南昌市第十中学经开校区",
+            "南昌市第十中学上海路校区",
+            "南昌市第十九中学红角洲校区",
+            "南昌市第十九中学叠山路校区",
+            "江西师范大学附属中学",
+            "南昌大学附属学校",
+            "南昌市外国语学校",
+            "南昌市行知中学（原南昌市铁路第一中学）",
+            "南昌市豫章中学红角洲校区",
+            "南昌市豫章中学豫章路校区",
+            "南昌师范学院附属中学",
+            "南昌市八一中学（南昌中学三经路校区）",
+            "南昌市洪都中学",
+            "南昌市实验中学",
+            "江西师范大学附属中学高新校区"
+        ];
+
+        // 用户指定的高中顺序
+        const ORDERED_HIGH_SCHOOLS = [
+            "江西师范大学附属中学",
+            "南昌市第二中学苏圃路校区",
+            "南昌市第二中学红谷滩校区",
+            "江西师范大学附属中学高新校区",
+            "南昌中学",
+            "南昌大学附属学校",
+            "南昌市外国语学校",
+            "南昌市第十九中学叠山路校区",
+            "南昌市第十九中学红角洲校区",
+            "南昌市第一中学华侨城校区",
+            "南昌市第一中学朝阳校区",
+            "南昌市第二中学赣江新区校区",
+            "南昌市第十中学经开校区",
+            "南昌市第十中学阳明校区",
+            "南昌市行知中学（原南昌市铁路第一中学）",
+            "南昌市豫章中学红角洲校区",
+            "南昌市豫章中学豫章路校区",
+            "南昌市八一中学（南昌中学三经路校区）",
+            "南昌市第十中学上海路校区",
+            "南昌市洪都中学",
+            "南昌师范学院附属中学",
+            "南昌市实验中学"
+        ];
+
+        // 初中原始数据（每行: [代码, 名称, 22个数值]）
+        const JUNIOR_DATA_RAW = [
+            ["108308", "南昌中学高新艾溪湖校区", 18, 12, 20, 8, 23, 20, 14, 22, 10, 19, 8, 19, 13, 14, 21, 15, 11, 9, 16, 27, 11,
+                11
+            ],
+            ["113301", "南昌二中", 13, 8, 14, 6, 16, 14, 10, 16, 7, 13, 6, 13, 9, 10, 15, 11, 8, 6, 11, 19, 8, 8],
+            ["109311", "南昌十中经开校区（昌北三中）", 11, 7, 12, 5, 14, 13, 9, 14, 6, 12, 5, 12, 8, 9, 13, 9, 7, 6, 10, 17, 7, 7],
+            ["111308", "义坊学校", 9, 6, 10, 4, 11, 10, 7, 11, 5, 10, 4, 9, 7, 7, 10, 7, 5, 4, 8, 14, 6, 5],
+            ["109319", "海棠中学", 9, 6, 10, 4, 11, 10, 7, 11, 5, 9, 4, 9, 7, 7, 10, 7, 5, 4, 8, 14, 6, 5],
+            ["108309", "南昌二十八中高新实验学校", 9, 6, 10, 4, 11, 10, 7, 11, 5, 9, 4, 9, 6, 7, 10, 7, 5, 4, 8, 13, 5, 5],
+            ["104303", "洪都中学", 9, 6, 9, 4, 11, 10, 7, 11, 5, 9, 4, 9, 6, 7, 10, 7, 5, 4, 8, 13, 5, 5],
+            ["113305", "江西师大附中滨江校区", 7, 5, 8, 3, 9, 8, 6, 9, 4, 7, 3, 7, 5, 5, 8, 6, 4, 3, 6, 11, 4, 4],
+            ["105306", "二十八中教育集团湾里实验学校", 7, 4, 8, 3, 9, 8, 5, 8, 4, 7, 3, 7, 5, 5, 8, 6, 4, 3, 6, 10, 4, 4],
+            ["102304", "南昌二十八中", 7, 4, 7, 3, 8, 8, 5, 8, 4, 7, 3, 7, 5, 5, 8, 6, 4, 3, 6, 10, 4, 4],
+            ["113313", "育新学校九龙湖新城分校", 7, 4, 7, 3, 8, 7, 5, 8, 3, 7, 3, 7, 5, 5, 8, 5, 4, 3, 6, 10, 4, 4],
+            ["108301", "艾溪湖中学", 6, 4, 7, 3, 8, 7, 5, 8, 3, 7, 3, 7, 5, 5, 7, 5, 4, 3, 6, 10, 4, 4],
+            ["111315", "南钢学校", 6, 4, 7, 3, 8, 7, 5, 8, 3, 7, 3, 7, 5, 5, 7, 5, 4, 3, 6, 10, 4, 4],
+            ["103307", "外国语学校", 6, 4, 7, 3, 8, 7, 5, 8, 3, 7, 3, 6, 5, 5, 7, 5, 4, 3, 6, 9, 4, 4],
+            ["111304", "南大附中", 6, 4, 7, 3, 8, 7, 5, 8, 3, 7, 3, 6, 5, 5, 7, 5, 4, 3, 6, 9, 4, 4],
+            ["104306", "青云谱实验学校", 6, 4, 7, 3, 7, 7, 5, 7, 3, 6, 3, 6, 4, 5, 7, 5, 4, 3, 5, 9, 4, 4],
+            ["113302", "南昌十九中", 6, 4, 7, 3, 7, 7, 5, 7, 3, 6, 3, 6, 4, 5, 7, 5, 4, 3, 5, 9, 4, 4],
+            ["102301", "南昌中学民德路校区", 6, 4, 6, 3, 7, 7, 5, 7, 3, 6, 3, 6, 4, 5, 7, 5, 4, 3, 5, 9, 4, 4],
+            ["103322", "站前路学校教育集团云海路校区", 6, 4, 6, 3, 7, 6, 5, 7, 3, 6, 3, 6, 4, 5, 7, 5, 3, 3, 5, 9, 4, 3],
+            ["103305", "南昌二十七中", 6, 4, 6, 3, 7, 6, 4, 7, 3, 6, 3, 6, 4, 4, 6, 5, 3, 3, 5, 8, 4, 3],
+            ["113328", "卧龙学校", 6, 4, 6, 3, 7, 6, 4, 7, 3, 6, 3, 6, 4, 4, 6, 5, 3, 3, 5, 8, 4, 3],
+            ["104305", "十字街学校", 6, 3, 6, 3, 7, 6, 4, 6, 3, 6, 3, 6, 4, 4, 6, 5, 3, 3, 5, 8, 4, 3],
+            ["103312", "桃花学校", 5, 3, 6, 3, 7, 6, 4, 6, 3, 6, 3, 6, 4, 4, 6, 5, 3, 3, 5, 8, 4, 3],
+            ["103326", "松柏学校教育集团兰宫路校区", 6, 4, 6, 2, 7, 6, 4, 7, 3, 6, 2, 6, 4, 4, 6, 5, 3, 3, 5, 8, 3, 3],
+            ["113307", "红谷滩实验学校", 6, 4, 6, 2, 7, 6, 4, 7, 3, 6, 2, 6, 4, 4, 6, 5, 3, 3, 5, 8, 3, 3],
+            ["108306", "田家炳学校", 5, 4, 6, 2, 7, 6, 4, 7, 3, 6, 2, 6, 4, 4, 6, 4, 3, 3, 5, 8, 3, 3],
+            ["103317", "站前路学校教育集团华侨城校区", 5, 3, 6, 2, 7, 6, 4, 6, 3, 6, 2, 5, 4, 4, 6, 4, 3, 3, 5, 8, 3, 3],
+            ["111301", "南昌十四中", 5, 3, 6, 2, 6, 6, 4, 6, 3, 6, 2, 5, 4, 4, 6, 4, 3, 3, 5, 8, 3, 3],
+            ["102314", "育新学校", 5, 3, 6, 2, 6, 6, 4, 6, 3, 5, 2, 5, 4, 4, 6, 4, 3, 3, 5, 8, 3, 3],
+            ["103308", "行知中学", 5, 3, 6, 2, 6, 6, 4, 6, 3, 5, 2, 5, 4, 4, 6, 4, 3, 3, 5, 8, 3, 3],
+            ["105301", "湾里二中", 5, 3, 6, 2, 6, 6, 4, 6, 3, 5, 2, 5, 4, 4, 6, 4, 3, 3, 5, 8, 3, 3],
+            ["111302", "南昌十中上海路校区", 5, 3, 6, 2, 6, 6, 4, 6, 3, 5, 2, 5, 4, 4, 6, 4, 3, 3, 5, 8, 3, 3],
+            ["113314", "腾龙学校", 5, 3, 6, 2, 6, 6, 4, 6, 3, 5, 2, 5, 4, 4, 6, 4, 3, 3, 5, 8, 3, 3],
+            ["104307", "南昌二十八中教育集团洪都学校", 5, 3, 6, 2, 6, 6, 4, 6, 3, 5, 2, 5, 4, 4, 6, 4, 3, 3, 5, 7, 3, 3],
+            ["108304", "麻丘中学", 5, 3, 6, 2, 6, 6, 4, 6, 3, 5, 2, 5, 4, 4, 6, 4, 3, 3, 5, 7, 3, 3],
+            ["113311", "勤学路学校", 5, 3, 5, 2, 6, 6, 4, 6, 3, 5, 2, 5, 4, 4, 6, 4, 3, 2, 5, 8, 3, 3],
+            ["111317", "青山湖学校", 5, 3, 5, 2, 6, 6, 4, 6, 3, 5, 2, 5, 4, 4, 6, 4, 3, 2, 4, 8, 3, 3],
+            ["105309", "南昌二中心远教育集团九湾学校", 5, 3, 5, 2, 6, 6, 4, 6, 3, 5, 2, 5, 4, 4, 6, 4, 3, 2, 4, 7, 3, 3],
+            ["111314", "江安学校", 5, 3, 5, 2, 6, 5, 4, 6, 3, 5, 2, 5, 4, 4, 5, 4, 3, 3, 4, 7, 3, 3],
+            ["104301", "南昌十三中", 5, 3, 5, 2, 6, 5, 4, 6, 3, 5, 2, 5, 4, 4, 5, 4, 3, 2, 4, 7, 3, 3],
+            ["109310", "英雄学校", 5, 3, 5, 2, 6, 5, 4, 6, 2, 5, 2, 5, 4, 4, 5, 4, 3, 2, 4, 7, 3, 3],
+            ["103301", "南昌一中", 5, 3, 5, 2, 6, 5, 4, 6, 2, 5, 2, 5, 3, 4, 5, 4, 3, 2, 4, 7, 3, 3],
+            ["104309", "南昌二十八中青云学校", 5, 3, 5, 2, 6, 5, 4, 6, 2, 5, 2, 5, 3, 4, 5, 4, 3, 2, 4, 7, 3, 3],
+            ["109306", "南昌二中昌北校区", 5, 3, 5, 2, 6, 5, 4, 6, 2, 5, 2, 5, 3, 4, 5, 4, 3, 2, 4, 7, 3, 3],
+            ["111328", "青山湖区第二中学", 5, 3, 5, 2, 6, 5, 4, 6, 2, 5, 2, 5, 3, 4, 5, 4, 3, 2, 4, 7, 3, 3],
+            ["113315", "九龙湖初中", 5, 3, 5, 2, 6, 5, 4, 6, 2, 5, 2, 5, 3, 4, 5, 4, 3, 2, 4, 7, 3, 3],
+            ["102302", "南昌十五中", 5, 3, 5, 2, 5, 5, 4, 5, 2, 5, 2, 5, 3, 4, 5, 4, 3, 2, 4, 7, 3, 3],
+            ["103302", "南昌八中", 4, 3, 5, 2, 5, 5, 3, 5, 2, 5, 2, 4, 3, 3, 5, 4, 3, 2, 4, 6, 3, 3],
+            ["103303", "南昌十二中", 4, 3, 5, 2, 5, 5, 3, 5, 2, 4, 2, 4, 3, 3, 5, 3, 3, 2, 4, 6, 3, 3],
+            ["109305", "昌北一中", 4, 3, 5, 2, 5, 5, 3, 5, 2, 4, 2, 4, 3, 3, 5, 3, 3, 2, 4, 6, 3, 3],
+            ["109317", "桑海中学（赣江新区）", 4, 3, 5, 2, 5, 5, 3, 5, 2, 4, 2, 4, 3, 3, 5, 3, 3, 2, 4, 6, 3, 3],
+            ["113303", "南昌二十六中", 4, 3, 5, 2, 5, 5, 3, 5, 2, 4, 2, 4, 3, 3, 5, 3, 3, 2, 4, 6, 3, 3],
+            ["104314", "江西师范大学附属博文实验学校", 4, 3, 4, 2, 5, 5, 3, 5, 2, 4, 2, 4, 3, 3, 5, 3, 2, 2, 4, 6, 3, 2],
+            ["103309", "广南学校", 4, 2, 4, 2, 5, 4, 3, 5, 2, 4, 2, 4, 3, 3, 4, 3, 2, 2, 3, 6, 2, 2],
+            ["103315", "珠市学校教育集团云飞路校区", 4, 2, 4, 2, 5, 4, 3, 5, 2, 4, 2, 4, 3, 3, 4, 3, 2, 2, 3, 6, 2, 2],
+            ["108307", "南昌三中高新孺子校区", 4, 2, 4, 2, 5, 4, 3, 5, 2, 4, 2, 4, 3, 3, 4, 3, 2, 2, 3, 6, 2, 2],
+            ["113308", "云溪学校", 4, 2, 4, 2, 5, 4, 3, 4, 2, 4, 2, 4, 3, 3, 4, 3, 2, 2, 3, 6, 3, 2],
+            ["102305", "豫章中学", 4, 2, 4, 2, 5, 4, 3, 4, 2, 4, 2, 4, 3, 3, 4, 3, 2, 2, 3, 6, 2, 2],
+            ["102313", "扬子洲学校", 4, 2, 4, 2, 4, 4, 3, 4, 2, 4, 2, 4, 3, 3, 4, 3, 2, 2, 3, 5, 2, 2],
+            ["109320", "白水湖学校", 4, 2, 4, 2, 4, 4, 3, 4, 2, 4, 2, 4, 3, 3, 4, 3, 2, 2, 3, 5, 2, 2],
+            ["113310", "生米中学", 4, 2, 4, 2, 4, 4, 3, 4, 2, 4, 2, 4, 3, 3, 4, 3, 2, 2, 3, 5, 2, 2],
+            ["102315", "紫金学校", 3, 2, 4, 1, 4, 4, 3, 4, 2, 3, 1, 3, 2, 3, 4, 3, 2, 2, 3, 5, 2, 2],
+            ["102319", "育新学校南京西路校区", 3, 2, 4, 1, 4, 4, 3, 4, 2, 3, 1, 3, 2, 3, 4, 3, 2, 2, 3, 5, 2, 2],
+            ["104302", "行知中学坛子口校区", 3, 2, 3, 2, 4, 3, 3, 4, 2, 3, 2, 3, 2, 3, 3, 3, 2, 2, 3, 5, 2, 2],
+            ["111303", "南昌二十三中", 3, 2, 3, 2, 4, 3, 3, 4, 2, 3, 2, 3, 2, 3, 3, 3, 2, 2, 3, 5, 2, 2],
+            ["111309", "解放路学校", 3, 2, 3, 2, 4, 3, 3, 4, 2, 3, 2, 3, 2, 2, 3, 3, 2, 2, 3, 4, 2, 2],
+            ["113316", "博雅学校", 3, 2, 3, 1, 4, 4, 2, 4, 2, 3, 1, 3, 2, 2, 4, 3, 2, 2, 3, 5, 2, 2],
+            ["103304", "南昌二十四中", 3, 2, 3, 2, 4, 3, 2, 4, 2, 3, 2, 3, 2, 2, 3, 3, 2, 2, 3, 4, 2, 2],
+            ["102307", "南昌中学叠山路校区", 3, 2, 3, 1, 4, 3, 2, 4, 2, 3, 1, 3, 2, 2, 3, 3, 2, 1, 3, 5, 2, 2],
+            ["108302", "昌东一中", 3, 2, 3, 1, 4, 3, 2, 4, 2, 3, 1, 3, 2, 2, 3, 3, 2, 1, 3, 5, 2, 2],
+            ["111316", "豫东学校", 3, 2, 3, 1, 4, 3, 2, 4, 2, 3, 1, 3, 2, 2, 3, 3, 2, 1, 3, 5, 2, 2],
+            ["102310", "阳明学校", 3, 2, 3, 1, 4, 3, 2, 4, 2, 3, 1, 3, 2, 2, 3, 2, 2, 2, 3, 4, 2, 2],
+            ["108310", "南昌二中高新校区", 3, 2, 3, 1, 4, 3, 2, 4, 2, 3, 1, 3, 2, 2, 3, 2, 2, 1, 3, 4, 2, 2],
+            ["113327", "豫章初级中学", 3, 2, 3, 1, 4, 3, 2, 4, 2, 3, 1, 3, 2, 2, 3, 2, 2, 1, 3, 4, 2, 2],
+            ["111310", "新才学校", 3, 2, 3, 1, 4, 3, 2, 3, 1, 3, 1, 3, 2, 2, 3, 2, 2, 1, 3, 4, 2, 2],
+            ["104304", "迎宾中学", 3, 2, 3, 1, 3, 3, 2, 3, 1, 3, 1, 3, 2, 2, 3, 2, 2, 1, 3, 4, 2, 2],
+            ["111318", "京安学校", 3, 2, 3, 1, 3, 3, 2, 3, 1, 3, 1, 3, 2, 2, 3, 2, 2, 1, 3, 4, 2, 2],
+            ["108318", "江西师范大学附属中学瑶湖分校", 3, 2, 3, 1, 3, 3, 2, 3, 1, 3, 1, 3, 2, 2, 3, 2, 2, 1, 2, 4, 2, 2],
+            ["109308", "新城学校", 3, 2, 3, 1, 3, 3, 2, 3, 1, 3, 1, 3, 2, 2, 3, 2, 2, 1, 2, 4, 2, 2],
+            ["111306", "南师附中", 3, 2, 3, 1, 3, 3, 2, 3, 1, 3, 1, 3, 2, 2, 3, 2, 2, 1, 2, 4, 2, 2],
+            ["111312", "城东学校", 3, 2, 3, 1, 3, 3, 2, 3, 1, 3, 1, 3, 2, 2, 3, 2, 2, 1, 2, 4, 2, 2],
+            ["109314", "樵舍二中", 2, 1, 3, 1, 3, 3, 2, 3, 1, 2, 1, 2, 2, 2, 3, 2, 1, 1, 2, 3, 2, 1],
+            ["109321", "赣江新区初级中学（赣江新区）", 2, 1, 2, 1, 3, 3, 2, 3, 1, 2, 1, 2, 2, 2, 3, 2, 1, 1, 2, 3, 1, 1],
+            ["111311", "培英学校", 2, 1, 2, 1, 3, 3, 2, 3, 1, 2, 1, 2, 2, 2, 3, 2, 1, 1, 2, 3, 1, 1],
+            ["113309", "新龙学校", 2, 1, 2, 1, 3, 2, 2, 3, 1, 2, 1, 2, 2, 2, 3, 2, 1, 1, 2, 3, 1, 1],
+            ["113312", "碟子湖学校", 2, 1, 2, 1, 3, 2, 2, 3, 1, 2, 1, 2, 2, 2, 2, 2, 1, 1, 2, 3, 1, 1],
+            ["109301", "财大附中", 2, 1, 2, 1, 3, 2, 2, 3, 1, 2, 1, 2, 1, 2, 2, 2, 1, 1, 2, 3, 1, 1],
+            ["109312", "乐化中学", 2, 1, 2, 1, 2, 2, 2, 2, 1, 2, 1, 2, 2, 2, 2, 2, 1, 1, 2, 3, 1, 1],
+            ["109309", "新宇学校", 2, 1, 2, 1, 2, 2, 2, 2, 1, 2, 1, 2, 1, 2, 2, 2, 1, 1, 2, 3, 1, 1],
+            ["111326", "九州学校（民办）", 2, 1, 2, 1, 2, 2, 2, 2, 1, 2, 1, 2, 1, 2, 2, 2, 1, 1, 2, 3, 1, 1],
+            ["108303", "昌东二中", 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 2, 1, 1, 2, 3, 1, 1],
+            ["108317", "师大附中瑶湖分校二部", 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 2, 1, 1, 2, 3, 1, 1],
+            ["111319", "联立学校总校区（民办）", 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 2, 1, 1, 2, 3, 1, 1],
+            ["111330", "江西师范大学附属中学", 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 2, 3, 1, 1],
+            ["102311", "滨江学校", 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1],
+            ["103327", "站前路学校教育集团子羽路校区", 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1],
+            ["104310", "现代外国语学校（民办）", 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1],
+            ["108305", "麻丘学校", 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1],
+            ["108313", "南昌外国语高新学校（民办）", 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1],
+            ["111320", "联立学校分校区（民办）", 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1],
+            ["113306", "凤凰学校", 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1],
+            ["109307", "森林公园学校", 1, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1],
+            ["111313", "江南学校", 1, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1],
+            ["104308", "青云谱中心学校", 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1],
+            ["111307", "洪城学校青山湖校区", 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1],
+            ["103313", "抚生路学校", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1],
+            ["105305", "罗亭学校", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1],
+            ["111305", "南航附中", 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1],
+            ["113323", "流湖初级中学", 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1],
+            ["113325", "厚田初级中学", 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1],
+            ["102312", "光明学校", 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1],
+            ["108312", "航空城学校", 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0],
+            ["108311", "清华实验学校", 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0],
+            ["113326", "厚田三洲学校", 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0],
+            ["109304", "林科院中学", 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0],
+            ["103318", "百树学校（民办）", 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0],
+            ["109303", "农大附中", 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0],
+            ["109302", "华东交大附中", 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0],
+            ["109313", "樵舍初级中学", 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0],
+            ["113324", "流湖义渡学校", 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0],
+            ["103311", "团结路学校", 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+            ["105303", "梅岭学校", 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0],
+            ["105304", "狮峰学校", 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0],
+            ["109315", "莲松学校（民办）", 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0],
+            ["105302", "扶轮五湖学校", 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+        ];
+
+        // ============================================================
+        // 2. 初中学校区县分组映射
+        // ============================================================
+
+        const SCHOOL_GROUP_MAP = {
+            "南昌二中": "红谷滩区",
+            "江西师大附中滨江校区": "红谷滩区",
+            "南昌十九中": "红谷滩区",
+            "红谷滩实验学校": "红谷滩区",
+            "育新学校九龙湖新城分校": "红谷滩区",
+            "腾龙学校": "红谷滩区",
+            "新龙学校": "红谷滩区",
+            "碟子湖学校": "红谷滩区",
+            "凤凰学校": "红谷滩区",
+            "卧龙学校": "红谷滩区",
+            "博雅学校": "红谷滩区",
+            "云溪学校": "红谷滩区",
+            "生米中学": "红谷滩区",
+            "九龙湖初中": "红谷滩区",
+            "南昌市豫章中学红角洲校区": "红谷滩区",
+            "南昌中学高新艾溪湖校区": "高新区",
+            "南昌二十八中高新实验学校": "高新区",
+            "艾溪湖中学": "高新区",
+            "田家炳学校": "高新区",
+            "麻丘中学": "高新区",
+            "麻丘学校": "高新区",
+            "昌东一中": "高新区",
+            "昌东二中": "高新区",
+            "南昌二中高新校区": "高新区",
+            "江西师范大学附属中学瑶湖分校": "高新区",
+            "师大附中瑶湖分校二部": "高新区",
+            "南昌三中高新孺子校区": "高新区",
+            "航空城学校": "高新区",
+            "清华实验学校": "高新区",
+            "南昌外国语高新学校（民办）": "高新区",
+            "义坊学校": "青山湖区",
+            "海棠中学": "青山湖区",
+            "南钢学校": "青山湖区",
+            "青山湖学校": "青山湖区",
+            "江安学校": "青山湖区",
+            "豫东学校": "青山湖区",
+            "新才学校": "青山湖区",
+            "京安学校": "青山湖区",
+            "城东学校": "青山湖区",
+            "南师附中": "青山湖区",
+            "江南学校": "青山湖区",
+            "青山湖区第二中学": "青山湖区",
+            "南昌二十八中教育集团洪都学校": "青山湖区",
+            "南昌二十三中": "青山湖区",
+            "解放路学校": "青山湖区",
+            "培英学校": "青山湖区",
+            "南昌十五中": "青山湖区",
+            "南昌十四中": "青山湖区",
+            "南昌师范学院附属中学": "青山湖区",
+            "站前路学校教育集团云海路校区": "西湖区",
+            "站前路学校教育集团华侨城校区": "西湖区",
+            "站前路学校教育集团子羽路校区": "西湖区",
+            "松柏学校教育集团兰宫路校区": "西湖区",
+            "桃花学校": "西湖区",
+            "广南学校": "西湖区",
+            "珠市学校教育集团云飞路校区": "西湖区",
+            "南昌一中": "西湖区",
+            "南昌八中": "西湖区",
+            "南昌十二中": "西湖区",
+            "南昌二十四中": "西湖区",
+            "南昌二十七中": "西湖区",
+            "外国语学校": "西湖区",
+            "南大附中": "西湖区",
+            "南昌市第一中学朝阳校区": "西湖区",
+            "南昌市第一中学华侨城校区": "西湖区",
+            "南昌二十八中": "东湖区",
+            "豫章中学": "东湖区",
+            "育新学校": "东湖区",
+            "南昌中学叠山路校区": "东湖区",
+            "南昌中学民德路校区": "东湖区",
+            "阳明学校": "东湖区",
+            "滨江学校": "东湖区",
+            "扬子洲学校": "东湖区",
+            "紫金学校": "东湖区",
+            "育新学校南京西路校区": "东湖区",
+            "豫章初级中学": "东湖区",
+            "光明学校": "东湖区",
+            "南昌市第二中学苏圃路校区": "东湖区",
+            "南昌市第十九中学叠山路校区": "东湖区",
+            "南昌市豫章中学豫章路校区": "东湖区",
+            "南昌市八一中学（南昌中学三经路校区）": "东湖区",
+            "南昌市实验中学": "东湖区",
+            "洪都中学": "青云谱区",
+            "青云谱实验学校": "青云谱区",
+            "十字街学校": "青云谱区",
+            "南昌十三中": "青云谱区",
+            "行知中学": "青云谱区",
+            "行知中学坛子口校区": "青云谱区",
+            "江西师范大学附属博文实验学校": "青云谱区",
+            "青云谱中心学校": "青云谱区",
+            "迎宾中学": "青云谱区",
+            "南昌二十八中青云学校": "青云谱区",
+            "南昌市洪都中学": "青云谱区",
+            "二十八中教育集团湾里实验学校": "湾里管理局",
+            "湾里二中": "湾里管理局",
+            "南昌二中心远教育集团九湾学校": "湾里管理局",
+            "罗亭学校": "湾里管理局",
+            "梅岭学校": "湾里管理局",
+            "狮峰学校": "湾里管理局",
+            "南昌十中经开校区（昌北三中）": "经开区",
+            "昌北一中": "经开区",
+            "英雄学校": "经开区",
+            "南昌二中昌北校区": "经开区",
+            "新城学校": "经开区",
+            "樵舍二中": "经开区",
+            "樵舍初级中学": "经开区",
+            "白水湖学校": "经开区",
+            "森林公园学校": "经开区",
+            "新宇学校": "经开区",
+            "乐化中学": "经开区",
+            "莲松学校（民办）": "经开区",
+            "桑海中学（赣江新区）": "赣江新区",
+            "赣江新区初级中学（赣江新区）": "赣江新区",
+            "流湖初级中学": "新建区",
+            "厚田初级中学": "新建区",
+            "厚田三洲学校": "新建区",
+            "流湖义渡学校": "新建区",
+        };
+
+        function getGroupForSchool(name) {
+            if (SCHOOL_GROUP_MAP[name]) return SCHOOL_GROUP_MAP[name];
+            const keywords = {
+                '红谷滩': '红谷滩区',
+                '高新': '高新区',
+                '青山湖': '青山湖区',
+                '西湖': '西湖区',
+                '东湖': '东湖区',
+                '青云谱': '青云谱区',
+                '湾里': '湾里管理局',
+                '经开': '经开区',
+                '昌北': '经开区',
+                '赣江新区': '赣江新区',
+                '新建': '新建区',
+                '流湖': '新建区',
+                '厚田': '新建区',
+                '麻丘': '高新区',
+                '昌东': '高新区',
+                '艾溪湖': '高新区',
+                '南钢': '青山湖区',
+                '义坊': '青山湖区',
+                '海棠': '青山湖区',
+                '江安': '青山湖区',
+                '豫东': '青山湖区',
+                '新才': '青山湖区',
+                '京安': '青山湖区',
+                '城东': '青山湖区',
+                '南师附中': '青山湖区',
+                '江南': '青山湖区',
+                '青山湖区第二中学': '青山湖区',
+                '南昌二十八中教育集团洪都学校': '青山湖区',
+                '南昌二十三中': '青山湖区',
+                '解放路学校': '青山湖区',
+                '培英学校': '青山湖区',
+                '南昌十五中': '青山湖区',
+                '南昌十四中': '青山湖区',
+                '站前路': '西湖区',
+                '松柏': '西湖区',
+                '桃花': '西湖区',
+                '广南': '西湖区',
+                '珠市': '西湖区',
+                '南昌一中': '西湖区',
+                '南昌八中': '西湖区',
+                '南昌十二中': '西湖区',
+                '南昌二十四中': '西湖区',
+                '南昌二十七中': '西湖区',
+                '外国语学校': '西湖区',
+                '南大附中': '西湖区',
+                '南昌二十八中': '东湖区',
+                '豫章中学': '东湖区',
+                '育新学校': '东湖区',
+                '南昌中学叠山路校区': '东湖区',
+                '南昌中学民德路校区': '东湖区',
+                '阳明学校': '东湖区',
+                '滨江学校': '东湖区',
+                '扬子洲学校': '东湖区',
+                '紫金学校': '东湖区',
+                '育新学校南京西路校区': '东湖区',
+                '豫章初级中学': '东湖区',
+                '光明学校': '东湖区',
+                '洪都中学': '青云谱区',
+                '青云谱实验学校': '青云谱区',
+                '十字街学校': '青云谱区',
+                '南昌十三中': '青云谱区',
+                '行知中学': '青云谱区',
+                '行知中学坛子口校区': '青云谱区',
+                '江西师范大学附属博文实验学校': '青云谱区',
+                '青云谱中心学校': '青云谱区',
+                '迎宾中学': '青云谱区',
+                '南昌二十八中青云学校': '青云谱区',
+                '二十八中教育集团湾里实验学校': '湾里管理局',
+                '湾里二中': '湾里管理局',
+                '南昌二中心远教育集团九湾学校': '湾里管理局',
+                '罗亭学校': '湾里管理局',
+                '梅岭学校': '湾里管理局',
+                '狮峰学校': '湾里管理局',
+                '南昌十中经开校区（昌北三中）': '经开区',
+                '昌北一中': '经开区',
+                '英雄学校': '经开区',
+                '南昌二中昌北校区': '经开区',
+                '新城学校': '经开区',
+                '樵舍二中': '经开区',
+                '樵舍初级中学': '经开区',
+                '白水湖学校': '经开区',
+                '森林公园学校': '经开区',
+                '新宇学校': '经开区',
+                '乐化中学': '经开区',
+                '莲松学校（民办）': '经开区',
+                '桑海中学（赣江新区）': '赣江新区',
+                '赣江新区初级中学（赣江新区）': '赣江新区',
+                '流湖初级中学': '新建区',
+                '厚田初级中学': '新建区',
+                '厚田三洲学校': '新建区',
+                '流湖义渡学校': '新建区',
+            };
+            for (const [key, group] of Object.entries(keywords)) {
+                if (name.includes(key)) return group;
+            }
+            return '其他/市直';
+        }
+
+        // ============================================================
+        // 3. 重新排列数据列
+        // ============================================================
+
+        const origIndexMap = {};
+        ORIGINAL_HIGH_SCHOOLS.forEach((name, idx) => { origIndexMap[name] = idx; });
+        const colIndices = ORDERED_HIGH_SCHOOLS.map(name => origIndexMap[name]);
+
+        const JUNIOR_DATA = JUNIOR_DATA_RAW.map(row => {
+            const code = row[0];
+            const name = row[1];
+            const values = row.slice(2);
+            const newValues = colIndices.map(idx => values[idx]);
+            return [code, name, ...newValues];
+        });
+
+        const HIGH_SCHOOLS = ORDERED_HIGH_SCHOOLS;
+
+        // ============================================================
+        // 4. 构建分组数据结构
+        // ============================================================
+
+        const schoolGroupMap = {};
+        JUNIOR_DATA.forEach(row => {
+            const name = row[1];
+            schoolGroupMap[name] = getGroupForSchool(name);
+        });
+
+        const groupedJunior = {};
+        JUNIOR_DATA.forEach(row => {
+            const name = row[1];
+            const group = schoolGroupMap[name] || '其他/市直';
+            if (!groupedJunior[group]) groupedJunior[group] = [];
+            groupedJunior[group].push(name);
+        });
+
+        const groupOrder = [
+            '红谷滩区', '高新区', '青山湖区', '西湖区', '东湖区',
+            '青云谱区', '湾里管理局', '经开区', '赣江新区', '新建区', '其他/市直'
+        ];
+        const sortedGroups = groupOrder.filter(g => groupedJunior[g]);
+        const extraGroups = Object.keys(groupedJunior).filter(g => !groupOrder.includes(g));
+        extraGroups.sort();
+        const finalGroups = sortedGroups.concat(extraGroups);
+
+        const groupItems = finalGroups.map(g => ({
+            group: g,
+            schools: groupedJunior[g].sort()
+        }));
+
+        // ============================================================
+        // 5. DOM 引用
+        // ============================================================
+
+        const juniorInput = document.getElementById('juniorInput');
+        const seniorInput = document.getElementById('seniorInput');
+        const juniorDropdown = document.getElementById('juniorDropdown');
+        const seniorDropdown = document.getElementById('seniorDropdown');
+        const juniorSelected = document.getElementById('juniorSelected');
+        const seniorSelected = document.getElementById('seniorSelected');
+        const resultEmpty = document.getElementById('resultEmpty');
+        const resultContent = document.getElementById('resultContent');
+        const resultValue = document.getElementById('resultValue');
+        const metaJunior = document.getElementById('metaJunior');
+        const metaSenior = document.getElementById('metaSenior');
+        const statJunior = document.getElementById('statJunior');
+        const statSenior = document.getElementById('statSenior');
+        const statCells = document.getElementById('statCells');
+        const juniorCount = document.getElementById('juniorCount');
+        const seniorCount = document.getElementById('seniorCount');
+
+        let selectedJunior = null;
+        let selectedSenior = null;
+
+        statJunior.textContent = JUNIOR_DATA.length;
+        statSenior.textContent = HIGH_SCHOOLS.length;
+        statCells.textContent = JUNIOR_DATA.length * HIGH_SCHOOLS.length;
+        juniorCount.textContent = JUNIOR_DATA.length + '所';
+        seniorCount.textContent = HIGH_SCHOOLS.length + '所';
+
+        // ============================================================
+        // 6. 下拉组件工厂（分组折叠，修复关闭bug）
+        // ============================================================
+
+        function createDropdown(inputEl, dropdownEl, items, onSelect, placeholder, groupStructure = null) {
+            let selectedLabel = null;
+            let currentFilter = '';
+            let collapsedState = {};
+            if (groupStructure) {
+                groupStructure.forEach(g => { collapsedState[g.group] = true; });
+            }
+
+            function render(filter = '') {
+                currentFilter = filter;
+                const query = filter.trim().toLowerCase();
+                let html = '';
+
+                if (groupStructure) {
+                    let hasMatch = false;
+                    const forceExpand = query !== '';
+                    for (const g of groupStructure) {
+                        let matchedSchools = g.schools;
+                        if (query !== '') {
+                            matchedSchools = g.schools.filter(name => name.toLowerCase().includes(query));
+                        }
+                        if (matchedSchools.length === 0) continue;
+                        hasMatch = true;
+                        const isCollapsed = !forceExpand && collapsedState[g.group];
+                        const icon = isCollapsed ? '▶' : '▼';
+                        html += `<div class="group-title" data-group="${g.group}"><span class="icon">${icon}</span> ${g.group}</div>`;
+                        if (!isCollapsed || forceExpand) {
+                            matchedSchools.forEach(name => {
+                                const code = JUNIOR_CODE_MAP[name] || '';
+                                const suffix = code ? `<span class="code">${code}</span>` : '';
+                                const isSelected = (name === selectedLabel);
+                                html += `<div class="item${isSelected ? ' active' : ''}" data-name="${name}">${name} ${suffix}</div>`;
+                            });
+                        }
+                    }
+                    if (!hasMatch) {
+                        html = `<div class="no-match">😕 没有匹配的学校</div>`;
+                    }
+                } else {
+                    const matched = query === '' ? items : items.filter(name => name.toLowerCase().includes(query));
+                    if (matched.length === 0) {
+                        html = `<div class="no-match">😕 没有匹配的学校</div>`;
+                    } else {
+                        html = matched.map(name => {
+                            const isSelected = (name === selectedLabel);
+                            return `<div class="item${isSelected ? ' active' : ''}" data-name="${name}">${name}</div>`;
+                        }).join('');
+                    }
+                }
+                dropdownEl.innerHTML = html;
+                dropdownEl.classList.add('open'); // 确保保持打开
+            }
+
+            function selectItem(name) {
+                selectedLabel = name;
+                inputEl.value = name;
+                dropdownEl.classList.remove('open');
+                if (onSelect) onSelect(name);
+                if (inputEl === juniorInput) {
+                    juniorSelected.textContent = name ? `✅ ${name}` : '未选择';
+                } else {
+                    seniorSelected.textContent = name ? `✅ ${name}` : '未选择';
+                }
+            }
+
+            inputEl.addEventListener('input', function(e) {
+                const val = this.value;
+                const exactMatch = items.find(name => name === val);
+                if (exactMatch) {
+                    selectItem(exactMatch);
+                    return;
+                }
+                render(val);
+            });
+
+            dropdownEl.addEventListener('click', function(e) {
+                // 分组标题点击（展开/折叠）
+                const title = e.target.closest('.group-title');
+                if (title && groupStructure) {
+                    e.stopPropagation(); // 阻止冒泡，避免意外关闭
+                    const group = title.dataset.group;
+                    if (group) {
+                        collapsedState[group] = !collapsedState[group];
+                        render(currentFilter);
+                    }
+                    return;
+                }
+                // 学校项点击
+                const item = e.target.closest('.item');
+                if (item) {
+                    const name = item.dataset.name;
+                    if (name) {
+                        selectItem(name);
+                    }
+                }
+            });
+
+            inputEl.addEventListener('keydown', function(e) {
+                const items = dropdownEl.querySelectorAll('.item');
+                if (items.length === 0) return;
+                let currentIndex = -1;
+                items.forEach((el, idx) => {
+                    if (el.classList.contains('active')) currentIndex = idx;
+                });
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    const nextIndex = Math.min(currentIndex + 1, items.length - 1);
+                    items.forEach((el, idx) => el.classList.toggle('active', idx === nextIndex));
+                    items[nextIndex]?.scrollIntoView({ block: 'nearest' });
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const prevIndex = Math.max(currentIndex - 1, 0);
+                    items.forEach((el, idx) => el.classList.toggle('active', idx === prevIndex));
+                    items[prevIndex]?.scrollIntoView({ block: 'nearest' });
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const active = dropdownEl.querySelector('.item.active');
+                    if (active) {
+                        selectItem(active.dataset.name);
+                    } else if (items.length === 1) {
+                        selectItem(items[0].dataset.name);
+                    }
+                } else if (e.key === 'Escape') {
+                    dropdownEl.classList.remove('open');
+                }
+            });
+
+            document.addEventListener('click', function(e) {
+                const wrapper = inputEl.closest('.search-select-wrapper');
+                if (wrapper && !wrapper.contains(e.target)) {
+                    dropdownEl.classList.remove('open');
+                }
+            });
+
+            inputEl.addEventListener('focus', function() {
+                if (this.value.trim() === '') {
+                    render('');
+                } else {
+                    render(this.value);
+                }
+            });
+
+            inputEl.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && this.value === '') {
+                    if (selectedLabel) {
+                        selectedLabel = null;
+                        if (onSelect) onSelect(null);
+                        if (inputEl === juniorInput) {
+                            juniorSelected.textContent = '未选择';
+                        } else {
+                            seniorSelected.textContent = '未选择';
+                        }
+                        render('');
+                    }
+                }
+            });
+
+            function clearSelection() {
+                selectedLabel = null;
+                inputEl.value = '';
+                if (onSelect) onSelect(null);
+                if (inputEl === juniorInput) {
+                    juniorSelected.textContent = '未选择';
+                } else {
+                    seniorSelected.textContent = '未选择';
+                }
+                dropdownEl.classList.remove('open');
+            }
+
+            function setValue(name) {
+                if (name && items.includes(name)) {
+                    selectItem(name);
+                } else {
+                    clearSelection();
+                }
+            }
+
+            function getValue() {
+                return selectedLabel;
+            }
+
+            return { clearSelection, setValue, getValue, render };
+        }
+
+        // ============================================================
+        // 7. 初始化两个下拉
+        // ============================================================
+
+        const seniorDropdownCtrl = createDropdown(
+            seniorInput,
+            seniorDropdown,
+            HIGH_SCHOOLS,
+            (name) => {
+                selectedSenior = name;
+                updateResult();
+            },
+            '搜索高中...',
+            null
+        );
+
+        const JUNIOR_CODE_MAP = Object.fromEntries(JUNIOR_DATA.map(row => [row[1], row[0]]));
+        const juniorDropdownCtrl = createDropdown(
+            juniorInput,
+            juniorDropdown,
+            JUNIOR_DATA.map(row => row[1]),
+            (name) => {
+                selectedJunior = name;
+                updateResult();
+            },
+            '搜索初中...',
+            groupItems
+        );
+
+        // ============================================================
+        // 8. 结果更新
+        // ============================================================
+
+        const DATA_MATRIX = JUNIOR_DATA.map(row => row.slice(2));
+
+        function updateResult() {
+            const jName = selectedJunior;
+            const sName = selectedSenior;
+
+            if (!jName || !sName) {
+                resultEmpty.style.display = 'block';
+                resultContent.classList.remove('show');
+                return;
+            }
+
+            const jIdx = JUNIOR_DATA.findIndex(row => row[1] === jName);
+            const sIdx = HIGH_SCHOOLS.indexOf(sName);
+
+            if (jIdx === -1 || sIdx === -1) {
+                resultEmpty.style.display = 'block';
+                resultContent.classList.remove('show');
+                return;
+            }
+
+            const val = DATA_MATRIX[jIdx][sIdx];
+            const valNum = typeof val === 'number' ? val : parseInt(val, 10);
+
+            resultEmpty.style.display = 'none';
+            resultContent.classList.add('show');
+
+            resultValue.textContent = isNaN(valNum) ? '—' : valNum;
+            if (valNum === 0) {
+                resultValue.classList.add('zero');
+            } else {
+                resultValue.classList.remove('zero');
+            }
+
+            metaSenior.textContent = sName;
+            metaJunior.textContent = jName;
+            seniorSelected.textContent = `✅ ${sName}`;
+            juniorSelected.textContent = `✅ ${jName}`;
+        }
+
+        // ============================================================
+        // 9. 初始状态 & 额外功能
+        // ============================================================
+
+        seniorInput.placeholder = '输入或搜索高中名称...';
+        juniorInput.placeholder = '输入或搜索初中名称...';
+
+        seniorInput.addEventListener('dblclick', function() {
+            seniorDropdownCtrl.clearSelection();
+            updateResult();
+        });
+        juniorInput.addEventListener('dblclick', function() {
+            juniorDropdownCtrl.clearSelection();
+            updateResult();
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.search-select-wrapper')) {
+                seniorDropdown.classList.remove('open');
+                juniorDropdown.classList.remove('open');
+            }
+        });
+
+        console.log('✅ 工具已加载，高中 ' + HIGH_SCHOOLS.length + ' 所，初中 ' + JUNIOR_DATA.length + ' 所（可折叠分组，已修复关闭bug）');
+    </script>
+
+</body>
+</html>
